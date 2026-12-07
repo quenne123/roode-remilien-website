@@ -1,48 +1,73 @@
+
 /* ===========================================================
-   PERSONNALISATION RAPIDE — Modifier seulement ces valeurs.
-   Laisser une URL vide tant que le compte n'est pas confirmé.
+   ROODE REMILIEN — JAVASCRIPT DU SITE OFFICIEL
+   Accueil | À propos | Agenda | Soutenir
    =========================================================== */
+
+
+/* ========== 1. CONFIGURATION DU SITE ========== */
+
 const SITE = {
-  election: "2027-07-18T00:00:00-04:00", // 18 juillet 2027, heure d'Haïti
-  email: "",            // Adresse officielle, ex. contact@exemple.ht
-  
+  election: "2027-07-18T00:00:00-04:00",
+
+  // Adresse e-mail officielle
+  email: "remilienroode@gmail.com",
+
+  // Moyens de paiement
   payments: {
-    zelle: "",     // Email ou numéro Zelle
-    moncash: "+509 3143-5429",   // Numéro MonCash
-    natcash: "+509 4372-2400"    // Numéro NatCash
+    zelle: "", // Ajouter votre numéro ou e-mail Zelle
+    moncash: "+509 3143-5429",
+    natcash: "+509 4372-2400"
   },
 
-  facebook: "https://www.facebook.com/voicilhomme37/",         // URL complète de la page Facebook
-  instagram: "https://www.instagram.com/roodelepatriote/",        // URL complète de la page Instagram
-  linkedin: "https://www.linkedin.com/in/roode-remilien-7897951b4/",         // URL complète du compte LinkedIn de la CAMPAGNE
+  // Réseaux sociaux
+  facebook: "https://www.facebook.com/voicilhomme37/",
+  instagram: "https://www.instagram.com/roodelepatriote/",
+  linkedin: "https://www.linkedin.com/in/roode-remilien-7897951b4/",
+
+  // Documents du plan stratégique
   documents: {
     pdf: "documents/plan-strategique-2027-2037.pdf",
     docx: "documents/plan-strategique-2027-2037.docx"
   }
 };
 
-// Mise à jour automatique de l'année dans les quatre pieds de page.
+
+/* ========== 2. ANNÉE AUTOMATIQUE ========== */
+
 document.querySelectorAll("[data-year]").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
-// Menu du téléphone.
+
+/* ========== 3. MENU MOBILE ========== */
+
 const toggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".main-nav");
+
 if (toggle && menu) {
+
   toggle.addEventListener("click", () => {
     const open = menu.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
-  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    menu.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  }));
+
+  menu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
 }
 
-// Réseaux sociaux. Aucun lien vide ne mène vers une page inexistante.
+
+/* ========== 4. RÉSEAUX SOCIAUX ========== */
+
 document.querySelectorAll("[data-social]").forEach(link => {
+
   const url = SITE[link.dataset.social];
+
   if (url && /^https:\/\//i.test(url)) {
     link.href = url;
     link.target = "_blank";
@@ -52,98 +77,322 @@ document.querySelectorAll("[data-social]").forEach(link => {
     link.setAttribute("aria-disabled", "true");
     link.title += " — lien officiel à compléter";
   }
+
 });
 
-// Logo SOLÈY : montrer le soleil temporaire tant que le vrai logo n'est pas ajouté.
+
+/* ========== 5. LOGO SOLÈY ========== */
+
 const logoSoley = document.querySelector(".party-logo-wrap img");
+
 if (logoSoley) {
-  const loaded = () => logoSoley.parentElement.classList.add("is-loaded");
-  const missing = () => { logoSoley.hidden = true; };
+
+  const loaded = () => {
+    logoSoley.parentElement.classList.add("is-loaded");
+  };
+
+  const missing = () => {
+    logoSoley.hidden = true;
+  };
+
   logoSoley.addEventListener("load", loaded);
   logoSoley.addEventListener("error", missing);
-  if (logoSoley.complete) (logoSoley.naturalWidth > 0 ? loaded : missing)();
+
+  if (logoSoley.complete) {
+    if (logoSoley.naturalWidth > 0) {
+      loaded();
+    } else {
+      missing();
+    }
+  }
+
 }
 
-// Afficher automatiquement les photos dès qu'elles sont ajoutées au dossier assets/.
+
+/* ========== 6. PHOTOS DU SITE ========== */
+
 document.querySelectorAll(".media-frame img").forEach(img => {
-  const show = () => img.parentElement.classList.add("is-loaded");
-  const missing = () => { img.hidden = true; };
+
+  const show = () => {
+    img.parentElement.classList.add("is-loaded");
+  };
+
+  const missing = () => {
+    img.hidden = true;
+  };
+
   img.addEventListener("load", show);
   img.addEventListener("error", missing);
-  if (img.complete) (img.naturalWidth > 0 ? show : missing)();
+
+  if (img.complete) {
+    if (img.naturalWidth > 0) {
+      show();
+    } else {
+      missing();
+    }
+  }
+
 });
 
-// Compte à rebours (page d'accueil uniquement).
+
+/* ========== 7. COMPTE À REBOURS ========== */
+
 const clock = document.querySelector('[data-clock="days"]');
+
 if (clock) {
+
   const electionDate = new Date(SITE.election);
   const label = document.querySelector("[data-election-label]");
-  label.textContent = electionDate.toLocaleDateString("fr-FR", {
-    day: "numeric", month: "long", year: "numeric", timeZone: "America/Port-au-Prince"
-  });
+
+  if (label) {
+    label.textContent = electionDate.toLocaleDateString("fr-FR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "America/Port-au-Prince"
+    });
+  }
+
   function updateCountdown() {
-    const secondsRemaining = Math.max(0, Math.floor((electionDate - new Date()) / 1000));
+
+    const secondsRemaining = Math.max(
+      0,
+      Math.floor((electionDate - new Date()) / 1000)
+    );
+
     const values = {
       days: Math.floor(secondsRemaining / 86400),
       hours: Math.floor(secondsRemaining / 3600) % 24,
       minutes: Math.floor(secondsRemaining / 60) % 60,
       seconds: secondsRemaining % 60
     };
+
     Object.entries(values).forEach(([key, value]) => {
-      document.querySelector(`[data-clock="${key}"]`).textContent = String(value).padStart(2, "0");
+
+      const element = document.querySelector(
+        `[data-clock="${key}"]`
+      );
+
+      if (element) {
+        element.textContent = String(value).padStart(2, "0");
+      }
+
     });
   }
+
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
 }
 
-// Page Agenda : activer les téléchargements UNIQUEMENT quand les fichiers existent.
-// Fonctionne avec VS Code Live Server et sur un hébergement web classique.
+
+/* ========== 8. DOCUMENTS DE L'AGENDA ========== */
+
 document.querySelectorAll("[data-document]").forEach(async link => {
+
   const type = link.dataset.document;
   const file = SITE.documents[type];
+
+  if (!file) return;
+
   try {
+
     const response = await fetch(file, { method: "HEAD" });
+
     if (!response.ok) return;
+
     link.href = file;
     link.setAttribute("download", "");
     link.classList.remove("is-unavailable");
     link.removeAttribute("aria-disabled");
-    const status = document.querySelector(`[data-document-status="${type}"]`);
-    if (status) status.textContent = "Document disponible";
-  } catch (_) {
-    // Absent ou fichier local sans serveur : laisser le bouton désactivé.
+
+    const status = document.querySelector(
+      `[data-document-status="${type}"]`
+    );
+
+    if (status) {
+      status.textContent = "Document disponible";
+    }
+
+  } catch (error) {
+    // Document absent ou serveur indisponible.
   }
+
 });
 
-// Page Soutenir : préparer un e-mail. Aucune donnée n'est envoyée sans action de l'utilisateur.
-const volunteerForm = document.getElementById("volunteer-form");
-if (volunteerForm) {
-  const feedback = document.getElementById("form-feedback");
-  const contactLink = document.querySelector("[data-contact-link]");
-  const contactText = document.getElementById("official-contact");
-  if (SITE.email) {
-    contactText.textContent = SITE.email;
-    contactLink.href = `mailto:${SITE.email}`;
-    contactLink.hidden = false;
+
+/* ========== 9. SOUTENIR : PAIEMENTS ET CONFIDENTIALITÉ ========== */
+
+function initDonationPage() {
+
+  // Ce formulaire existe uniquement dans soutenir.html
+  const form = document.getElementById("donation-form");
+
+  if (!form) return;
+
+  const paymentName = document.getElementById("payment-name");
+  const paymentAccount = document.getElementById("payment-account");
+  const copyButton = document.getElementById("copy-number");
+  const feedback = document.getElementById("donation-feedback");
+
+  const displayNames = {
+    zelle: "Zelle",
+    moncash: "MonCash",
+    natcash: "NatCash"
+  };
+
+  if (!paymentName || !paymentAccount || !copyButton || !feedback) {
+    console.error("Certains éléments de soutenir.html sont manquants.");
+    return;
   }
-  volunteerForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!volunteerForm.reportValidity()) return;
-    if (!SITE.email) {
-      feedback.textContent = "L'adresse e-mail officielle doit d'abord être renseignée dans app.js.";
-      return;
+
+
+  /* ----- Paiement sélectionné ----- */
+
+  function currentMethod() {
+
+    const selected = form.querySelector(
+      'input[name="payment"]:checked'
+    );
+
+    return selected ? selected.value : "zelle";
+
+  }
+
+
+  /* ----- Numéro associé au paiement ----- */
+
+  function accountForCurrentMethod() {
+
+    const method = currentMethod();
+
+    return String(SITE.payments[method] || "").trim();
+
+  }
+
+
+  /* ----- Actualisation de l'affichage ----- */
+
+  function refreshPayment() {
+
+    const method = currentMethod();
+    const account = accountForCurrentMethod();
+
+    paymentName.textContent = displayNames[method] || method;
+
+    if (account) {
+
+      paymentAccount.textContent = account;
+      copyButton.disabled = false;
+
+    } else {
+
+      paymentAccount.textContent = "Coordonnées à ajouter";
+      copyButton.disabled = true;
+
     }
-    const data = new FormData(volunteerForm);
-    const body = [
-      `Nom : ${data.get("nom")}`,
-      `Commune : ${data.get("commune")}`,
-      `Section / localité : ${data.get("localite") || "Non précisée"}`,
-      `Contact : ${data.get("contact")}`,
-      `Message : ${data.get("message") || "Aucun"}`
-    ].join("\n");
-    const subject = encodeURIComponent("Participation / proposition pour la campagne");
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-    feedback.textContent = "Votre messagerie va s’ouvrir. Confirmez l'envoi dans votre application.";
+
+    feedback.textContent = "";
+
+  }
+
+
+  /* ----- Changement Zelle / MonCash / NatCash ----- */
+
+  form.querySelectorAll('input[name="payment"]').forEach(input => {
+
+    input.addEventListener("change", refreshPayment);
+
   });
+
+  // Affiche le bon compte dès le chargement.
+  refreshPayment();
+
+
+  /* ----- Copier les coordonnées ----- */
+
+  copyButton.addEventListener("click", async () => {
+
+    const account = accountForCurrentMethod();
+
+    if (!account) return;
+
+    try {
+
+      await navigator.clipboard.writeText(account);
+
+      feedback.textContent = "Coordonnées copiées.";
+
+    } catch (error) {
+
+      feedback.textContent =
+        "Veuillez sélectionner et copier les coordonnées affichées.";
+
+    }
+
+  });
+
+
+  /* ----- Confirmation de contribution ----- */
+
+  form.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const method = currentMethod();
+    const account = accountForCurrentMethod();
+
+    if (!SITE.email || !account) {
+
+      feedback.textContent =
+        "Adresse e-mail ou coordonnées de paiement manquantes.";
+
+      return;
+
+    }
+
+    const data = new FormData(form);
+
+    const privacy =
+      data.get("privacy") === "public" ? "Oui" : "Non";
+
+    const message = [
+      "Confirmation de contribution",
+      "",
+      "Nom et prénom : " + data.get("donorName"),
+      "Moyen de paiement : " + displayNames[method],
+      "Montant : " + data.get("amount"),
+      "Référence du transfert : " + data.get("reference"),
+      "Autorisation de publication du nom : " + privacy
+    ].join("\n");
+
+    const subject = encodeURIComponent(
+      "Confirmation de contribution — Roode REMILIEN"
+    );
+
+    const body = encodeURIComponent(message);
+
+    window.location.href =
+      `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+
+    feedback.textContent =
+      "Votre messagerie va s'ouvrir. Confirmez l'envoi du message.";
+
+  });
+
+}
+
+
+/* ========== 10. INITIALISATION DU FORMULAIRE ========== */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener("DOMContentLoaded", initDonationPage);
+
+} else {
+
+  initDonationPage();
+
 }
