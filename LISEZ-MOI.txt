@@ -1,0 +1,66 @@
+SITE DE ROODE REMILIEN — GUIDE SIMPLE
+====================================
+
+OUVRIR LE SITE
+1. Décompresser le fichier ZIP.
+2. Ouvrir le dossier site_roode_remilien dans VS Code.
+3. Ouvrir index.html avec l'extension « Live Server ».
+   (Les téléchargements automatiques ne peuvent pas être contrôlés en mode file://.)
+
+STRUCTURE
+- index.html       : accueil court, portrait, n° 78, slogan, compte à rebours.
+- a-propos.html    : parcours personnel, formation, expériences + photos à ajouter.
+- agenda.html      : territoire, deux communes, sept sections, plan 2027–2037, téléchargements.
+- soutenir.html    : prise de contact et volontariat, options futures.
+- style.css        : TOUT le design (couleurs en haut de fichier).
+- app.js           : date, email, réseaux sociaux, activation des documents.
+- assets/          : images, logos, icônes sociaux locaux.
+- documents/       : PDF et DOCX du plan, à ajouter.
+
+PERSONNALISER
+Ouvrir app.js et remplir seulement le bloc « const SITE = { ... } » :
+- election : date du scrutin (vérifier les annonces du CEP)
+- email : courriel officiel de la campagne, pour activer la préparation des messages
+- facebook, instagram, linkedin : liens officiels de la CAMPAGNE
+Le lien « Conçu par QL » pointe déjà vers le LinkedIn personnel fourni.
+
+IMAGES DISPONIBLES
+- assets/name logo.jpeg       : ancien aperçu du logo nominatif (à remplacer si meilleure qualité)
+- assets/roode headshot.png   : portrait provenant des précédentes versions du projet
+- assets/facebook.svg, instagram.svg, linkedin.svg : icônes des réseaux sociaux
+
+LOGO SOLÈY À AJOUTER
+Copier le VRAI logo du parti dans : assets/soley logo.jpeg
+L'image présente dans l'ancienne version du projet était inutilisable ;
+une icône temporaire de soleil s'affiche jusque-là. Ce soleil n'est pas le logo officiel.
+
+PHOTOS À AJOUTER (les espaces sont déjà prévus dans À propos)
+- assets/roode-prise-de-parole.jpg    : photo de Roode lors d'un discours
+- assets/roode-groupe-jeunes.jpg      : photo de groupe de jeunes
+- assets/roode-activite-sociale.jpg   : photo d'initiative communautaire
+- assets/roode-parlement-jeunesse.jpg : photo pertinente du Parlement Jeunesse
+- assets/paysage-baraderes.jpg        : facultatif, photo du territoire pour Agenda
+
+Si vos photos sont en .png/.jpeg/.webp, changez l'extension dans le src du HTML.
+Les zones photographiques basculent automatiquement vers la vraie photo chargée.
+Demander l'autorisation de publier les photos représentant d'autres personnes.
+
+DEUX FICHIERS DU PLAN STRATÉGIQUE — PAS ENCORE REÇUS
+Placez les deux vrais fichiers dans le dossier documents/ et renommez-les :
+- plan-strategique-2027-2037.pdf
+- plan-strategique-2027-2037.docx
+Les deux boutons de la page Agenda s'activent automatiquement dès la présence des fichiers
+sur un site servi en HTTP(S), comme Live Server ou l'hébergement final.
+
+PAGE « SOUTENIR »
+- Le formulaire fonctionne via mailto: : l'utilisateur vérifie et envoie lui-même l'e-mail.
+- Tant que SITE.email reste vide, le site informe que l'adresse officielle manque.
+- Aucun formulaire n'enregistre ni ne transmet de données à un serveur.
+- Aucun système de donation n'est actif sans les coordonnées et vérifications nécessaires.
+
+AVANT MISE EN LIGNE
+- Faire vérifier par Roode ses textes, fonctions, affirmations et les projets évoqués.
+- Confirmer le statut de sa candidature et le calendrier sur https://cephaiti.ht
+- Compléter le logo officiel, les photos, les liens et les deux documents.
+- Vérifier conformité des financements, droits des images, mentions légales et confidentialité
+  avant d'ajouter des fonctionnalités de collecte de fonds ou de données.

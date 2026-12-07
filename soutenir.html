@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345c">
+  <meta name="description" content="Participer à la campagne de Roode REMILIEN, devenir volontaire ou proposer une idée.">
+  <title>Soutenir | Roode REMILIEN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu partagé : conserver les mêmes liens sur toutes les pages -->
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Roode REMILIEN — accueil">
+      <img src="assets/name logo.jpeg" alt="Roode REMILIEN">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Afficher le menu" aria-expanded="false" aria-controls="main-menu">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="main-menu" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="soutenir.html" class="active" aria-current="page">Soutenir ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="support-hero container-wide">
+      <p class="eyebrow">PARTICIPATION ET CONTACT</p>
+      <h1>Soutenir <span>la campagne.</span></h1>
+      <p class="lead">Vous souhaitez rejoindre une activité, proposer une idée ou obtenir des informations sur les moyens de soutenir la campagne ? Retrouvez ici les options disponibles.</p>
+    </section>
+    <section class="support-content container-wide">
+      <div class="support-panel">
+        <p class="section-kicker">REJOINDRE L’ÉQUIPE</p>
+        <h2>Volontaires et ambassadeurs</h2>
+        <p>Préparez un message à destination de l’équipe de campagne. Ce formulaire ouvre votre application de messagerie : aucune donnée n’est enregistrée par ce site.</p>
+        <form id="volunteer-form">
+          <div class="form-grid">
+            <label>Nom et prénom <input name="nom" type="text" autocomplete="name" required placeholder="Votre nom"></label>
+            <label>Commune <select name="commune" required><option value="">Choisir une commune</option><option>Baradères</option><option>Grand-Boucan</option><option>Autre</option></select></label>
+            <label>Section communale / localité <input name="localite" type="text" placeholder="Facultatif"></label>
+            <label>Téléphone ou e-mail <input name="contact" type="text" required placeholder="Votre contact"></label>
+          </div>
+          <label>Comment souhaitez-vous participer ? <textarea name="message" rows="3" placeholder="Votre proposition ou question"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required> J’accepte d’inclure les informations ci-dessus dans l’e-mail que je vais préparer.</label>
+          <button type="submit" class="btn btn-blue">Préparer mon e-mail <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="support-side">
+        <article>
+          <span class="support-mark" aria-hidden="true">♡</span>
+          <h3>Contributions financières</h3>
+          <p>Les modalités de contribution seront publiées après confirmation des coordonnées officielles et des dispositions applicables.</p>
+          <span class="small-status">Informations à venir</span>
+        </article>
+        <article>
+          <span class="support-mark" aria-hidden="true">✦</span>
+          <h3>Une idée pour le territoire ?</h3>
+          <p>Utilisez le champ de message pour communiquer une suggestion ou une proposition à l’équipe.</p>
+          <a href="agenda.html">Consulter le plan 2027–2037 →</a>
+        </article>
+        <article>
+          <span class="support-mark" aria-hidden="true">✉</span>
+          <h3>Coordonnées de la campagne</h3>
+          <p id="official-contact">Adresse de contact à confirmer.</p>
+          <a data-contact-link hidden>Écrire à la campagne →</a>
+        </article>
+      </aside>
+    </section>
+  </main>
+  <!-- Pied de page commun aux quatre pages -->
+  <footer class="site-footer">
+    <p class="copyright">
+      © <span data-year>2026</span> Site officiel de campagne — Conçu par
+      <a href="https://www.linkedin.com/in/quesnay-lundy/" target="_blank" rel="noopener noreferrer">QL</a>
+    </p>
+    <div class="footer-socials">
+      <span class="footer-social-label">Suivez la campagne</span>
+      <div class="footer-social-links">
+        <!-- Renseigner les URL officielles dans app.js -->
+        <a data-social="facebook" aria-label="Facebook" title="Facebook"><img src="assets/facebook.svg" alt="" aria-hidden="true"></a>
+        <a data-social="instagram" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" alt="" aria-hidden="true"></a>
+        <a data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><img src="assets/linkedin.svg" alt="" aria-hidden="true"></a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

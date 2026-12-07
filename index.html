@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345c">
+  <meta name="description" content="Parcours, candidature et informations de campagne de Roode REMILIEN, Baradères et Grand-Boucan.">
+  <title>Accueil | Roode REMILIEN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu partagé : conserver les mêmes liens sur toutes les pages -->
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Roode REMILIEN — accueil">
+      <img src="assets/name logo.jpeg" alt="Roode REMILIEN">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Afficher le menu" aria-expanded="false" aria-controls="main-menu">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="main-menu" class="main-nav" aria-label="Navigation principale">
+      <a href="index.html" class="active" aria-current="page">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="soutenir.html" class="support">Soutenir ↗</a>
+    </nav>
+  </header>
+  <main>
+    <!-- 1. Présentation courte : détails du parcours dans À propos -->
+    <section class="hero container-wide" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow">CANDIDAT À LA DÉPUTATION <span>•</span> NIPPES, HAÏTI</p>
+        <h1 id="home-title">Roode <span>REMILIEN</span></h1>
+        <p class="constituency">Baradères &amp; Grand-Boucan</p>
+        <h2 class="slogan">Compétences + Expérience = Résultats !</h2>
+        <p class="lead">
+          Originaire de Baradères, Roode REMILIEN a consacré une partie de son parcours
+          à l’engagement communautaire et à la jeunesse. Découvrez son histoire et
+          les orientations qu’il souhaite porter pour Baradères et Grand-Boucan.
+        </p>
+        <div class="party-row">
+          <span class="party-logo-wrap">
+            <img src="assets/soley logo.jpeg" alt="Logo SOLÈY">
+            <span class="party-logo-fallback" aria-label="Emplacement du logo officiel SOLÈY">☀</span>
+          </span>
+          <div><small>GROUPEMENT POLITIQUE</small><strong>SOLÈY</strong></div>
+          <div class="party-number"><small>NUMÉRO DU PARTI</small><strong>78</strong></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-blue" href="a-propos.html">Découvrir son parcours <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="agenda.html">Voir le plan territorial <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="portrait-frame"><img src="assets/roode headshot.png" alt="Portrait officiel de Roode REMILIEN"></div>
+        <span class="photo-dot" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 2. Compte à rebours : date personnalisable dans app.js -->
+    <section class="countdown" aria-label="Compte à rebours du prochain scrutin">
+      <div class="countdown-inner container-wide">
+        <div><small>PROCHAIN SCRUTIN — PREMIER TOUR</small><strong data-election-label>18 juillet 2027</strong></div>
+        <div class="clock" aria-label="Temps restant avant le scrutin">
+          <div><strong data-clock="days">--</strong><span>Jours</span></div>
+          <div><strong data-clock="hours">--</strong><span>Heures</span></div>
+          <div><strong data-clock="minutes">--</strong><span>Minutes</span></div>
+          <div><strong data-clock="seconds">--</strong><span>Secondes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Deux aperçus uniquement : évite la répétition des pages -->
+    <section class="home-teasers container-wide" aria-label="Pour aller plus loin">
+      <a class="teaser" href="a-propos.html">
+        <span class="teaser-icon">01</span>
+        <span><strong>Un parcours, un engagement</strong><small>De ses premières initiatives à Baradères au Parlement Jeunesse d’Haïti.</small></span>
+        <span class="teaser-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="teaser" href="agenda.html">
+        <span class="teaser-icon">02</span>
+        <span><strong>Un avenir à préparer ensemble</strong><small>Découvrez les ressources du territoire et le Plan stratégique 2027–2037.</small></span>
+        <span class="teaser-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+    <div class="home-support container-wide">
+      <span>Une question ou l’envie de participer ?</span>
+      <a href="soutenir.html">Soutenir la campagne / Rejoindre l’équipe <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+  <!-- Pied de page commun aux quatre pages -->
+  <footer class="site-footer">
+    <p class="copyright">
+      © <span data-year>2026</span> Site officiel de campagne — Conçu par
+      <a href="https://www.linkedin.com/in/quesnay-lundy/" target="_blank" rel="noopener noreferrer">QL</a>
+    </p>
+    <div class="footer-socials">
+      <span class="footer-social-label">Suivez la campagne</span>
+      <div class="footer-social-links">
+        <!-- Renseigner les URL officielles dans app.js -->
+        <a data-social="facebook" aria-label="Facebook" title="Facebook"><img src="assets/facebook.svg" alt="" aria-hidden="true"></a>
+        <a data-social="instagram" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" alt="" aria-hidden="true"></a>
+        <a data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><img src="assets/linkedin.svg" alt="" aria-hidden="true"></a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

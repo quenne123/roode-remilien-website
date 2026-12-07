@@ -1,0 +1,4 @@
+PLACER ICI LES DEUX VRAIS DOCUMENTS (non encore reçus) :
+- plan-strategique-2027-2037.pdf
+- plan-strategique-2027-2037.docx
+Les boutons de agenda.html seront actifs dès que ces fichiers seront présents sur le serveur.
