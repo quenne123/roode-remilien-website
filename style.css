@@ -929,7 +929,7 @@ p { line-height: 1.74; }
 }
 
 
-/* ========== SOUTENIR : CONTACT ET FORMULAIRE ========== */
+/* ========== SOUTENIR : EN-TÊTE ET CONTRIBUTIONS ========== */
 
 .support-hero {
   padding-top: 60px;
@@ -939,111 +939,6 @@ p { line-height: 1.74; }
 .support-hero .lead {
   max-width: 780px;
 }
-
-.support-content {
-  display: grid;
-  grid-template-columns: 1.4fr .7fr;
-  gap: 25px;
-  padding-bottom: 75px;
-}
-
-.support-panel {
-  border: 1px solid var(--line);
-  padding: 28px;
-  border-radius: 12px;
-}
-
-.support-panel > p:not(.section-kicker) {
-  color: var(--text);
-  font-size: 14px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-#volunteer-form label:not(.consent) {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 17px;
-  color: #284767;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-#volunteer-form input:not([type="checkbox"]),
-#volunteer-form select,
-#volunteer-form textarea {
-  display: block;
-  border: 1px solid #cdd9e5;
-  background: white;
-  border-radius: 6px;
-  padding: 12px 13px;
-  width: 100%;
-  color: var(--deep-blue);
-}
-
-#volunteer-form .consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 12px;
-  color: var(--text);
-  line-height: 1.5;
-  margin-bottom: 18px;
-}
-
-#volunteer-form .consent input {
-  margin-top: 3px;
-}
-
-.form-feedback {
-  font-size: 13px;
-  color: #9e6510;
-  margin-bottom: 0;
-}
-
-.support-side {
-  display: grid;
-  gap: 15px;
-  align-content: start;
-}
-
-.support-side article {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 23px;
-}
-
-.support-mark {
-  display: block;
-  font-size: 25px;
-  color: #d38d19;
-  margin-bottom: 11px;
-}
-
-.support-side h3 { font-size: 18px; }
-
-.support-side p {
-  font-size: 13px;
-  color: var(--text);
-}
-
-.support-side a {
-  font-size: 13px;
-  color: var(--blue);
-  font-weight: 750;
-}
-
-.small-status {
-  color: #976713;
-  font-size: 12px;
-  font-weight: 650;
-}
-
 
 /* ========== FOOTER ========== */
 
@@ -1131,9 +1026,6 @@ p { line-height: 1.74; }
     gap: 30px;
   }
 
-  .support-content {
-    grid-template-columns: 1fr;
-  }
 }
 
 
@@ -1316,14 +1208,9 @@ p { line-height: 1.74; }
 
   /* Soutenir */
 
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
 
   .support-hero { padding-top: 42px; }
 
-  .support-panel { padding: 20px; }
 
   /* Footer */
 
@@ -1340,4 +1227,166 @@ p { line-height: 1.74; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+
+/* ========== SOUTENIR : DONS ZELLE, MONCASH, NATCASH ========== */
+
+.donation-page {
+  padding-bottom: 65px;
+}
+
+.donation-box {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.donation-box h2 {
+  font-size: 21px;
+  margin: 0 0 17px;
+}
+
+.donation-box h2:not(:first-child) {
+  margin-top: 34px;
+}
+
+.donation-box p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.donation-choices,
+.privacy-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.donation-choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.donation-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 150px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.donation-choices label:has(input:checked) {
+  border-color: var(--orange);
+  background: #fff8eb;
+}
+
+.payment-number {
+  margin-top: 18px;
+  padding: 20px;
+  background: var(--light);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#payment-name {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--blue);
+}
+
+.payment-number strong {
+  color: var(--blue);
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+#copy-number:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.privacy-options {
+  flex-direction: column;
+}
+
+.privacy-options label {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.donation-fields {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.donation-fields label {
+  display: grid;
+  gap: 7px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.donation-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cdd9e5;
+  border-radius: 6px;
+}
+
+.donation-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 15px 0 20px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.donation-consent input {
+  margin-top: 4px;
+}
+
+.donation-note {
+  font-size: 12px !important;
+  color: #718093 !important;
+  margin-top: 18px;
+}
+
+.form-feedback {
+  font-size: 13px;
+  color: #9e6510;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .donation-box {
+    padding: 20px;
+  }
+
+  .donation-choices {
+    flex-direction: column;
+  }
+
+  .donation-choices label {
+    width: 100%;
+    flex: 0 0 auto;
+  }
 }

@@ -5,9 +5,16 @@
 const SITE = {
   election: "2027-07-18T00:00:00-04:00", // 18 juillet 2027, heure d'Haïti
   email: "",            // Adresse officielle, ex. contact@exemple.ht
-  facebook: "",         // URL complète de la page Facebook
-  instagram: "",        // URL complète de la page Instagram
-  linkedin: "",         // URL complète du compte LinkedIn de la CAMPAGNE
+  
+  payments: {
+    zelle: "",     // Email ou numéro Zelle
+    moncash: "+509 3143-5429",   // Numéro MonCash
+    natcash: "+509 4372-2400"    // Numéro NatCash
+  },
+
+  facebook: "https://www.facebook.com/voicilhomme37/",         // URL complète de la page Facebook
+  instagram: "https://www.instagram.com/roodelepatriote/",        // URL complète de la page Instagram
+  linkedin: "https://www.linkedin.com/in/roode-remilien-7897951b4/",         // URL complète du compte LinkedIn de la CAMPAGNE
   documents: {
     pdf: "documents/plan-strategique-2027-2037.pdf",
     docx: "documents/plan-strategique-2027-2037.docx"
